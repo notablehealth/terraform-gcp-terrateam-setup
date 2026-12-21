@@ -45,3 +45,15 @@ variable "service_accounts" {
     repositories = optional(list(string), [])
   }))
 }
+
+variable "attribute_condition" {
+  description = "CEL condition a GitHub OIDC token must meet to use the provider. Defaults to any repository in github_org."
+  type        = string
+  default     = null
+}
+
+variable "additional_attribute_mapping" {
+  description = "Extra attribute mappings for the provider, for example to bind service accounts to a workflow."
+  type        = map(string)
+  default     = {}
+}

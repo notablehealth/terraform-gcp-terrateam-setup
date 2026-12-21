@@ -9,13 +9,13 @@ resource "google_iam_workload_identity_pool_provider" "terrateam_provider" {
   display_name                       = var.workload_identity_provider
   workload_identity_pool_id          = google_iam_workload_identity_pool.terrateam_pool.workload_identity_pool_id
   workload_identity_pool_provider_id = var.workload_identity_provider
-  attribute_condition                = "assertion.repository_owner == '${var.github_org}'"
-  attribute_mapping = {
+  attribute_condition                = var.attribute_condition != null ? trimspace(var.attribute_condition) : "assertion.repository_owner == '${var.github_org}'"
+  attribute_mapping = merge({
     "google.subject"             = "assertion.sub"
     "attribute.actor"            = "assertion.actor"
     "attribute.repository"       = "assertion.repository"
     "attribute.repository_owner" = "assertion.repository_owner"
-  }
+  }, var.additional_attribute_mapping)
   oidc {
     issuer_uri = "https://token.actions.githubusercontent.com"
   }
