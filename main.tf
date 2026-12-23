@@ -9,7 +9,7 @@ resource "google_iam_workload_identity_pool_provider" "terrateam_provider" {
   display_name                       = var.workload_identity_provider
   workload_identity_pool_id          = google_iam_workload_identity_pool.terrateam_pool.workload_identity_pool_id
   workload_identity_pool_provider_id = var.workload_identity_provider
-  attribute_condition                = var.attribute_condition != null ? trimspace(var.attribute_condition) : "assertion.repository_owner == '${var.github_org}'"
+  attribute_condition                = trimspace(coalesce(var.attribute_condition, "assertion.repository_owner == '${var.github_org}'"))
   attribute_mapping = merge({
     "google.subject"             = "assertion.sub"
     "attribute.actor"            = "assertion.actor"
